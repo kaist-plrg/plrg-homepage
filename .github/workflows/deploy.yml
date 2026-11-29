@@ -61,7 +61,7 @@ jobs:
       - name: Build
         run: |
           mkdir _site
-          cp -r *.html site.js style.css favicon.svg favicon.png apple-touch-icon.png data photos _site/
+          cp -r *.html site.js style.css favicon.svg favicon.png apple-touch-icon.png data photos fabric _site/
           [ -f CNAME ] && cp CNAME _site/ || true
           # Image lists for the Photos tab (photos/gallery/) and the home photo (photos/main/)
           node -e "const fs=require('fs');for(const d of ['photos/gallery','photos/main'])if(fs.existsSync(d))fs.writeFileSync('_site/'+d+'/list.json',JSON.stringify(fs.readdirSync(d).filter(f=>/\.(png|jpe?g|gif|webp|avif)$/i.test(f))))"
